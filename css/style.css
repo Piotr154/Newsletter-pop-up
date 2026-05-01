@@ -1,0 +1,220 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  width: 100vw;
+  min-height: 100vh;
+  font-family: "Open Sans";
+}
+button {
+  user-select: none;
+  -webkit-user-select: none;
+}
+body > button {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 100px;
+  width: 300px;
+  padding: 10px 20px;
+  background-color: rgb(233, 135, 141);
+  color: white;
+  border: none;
+  border-radius: 32px;
+  font-size: 38px;
+  cursor: pointer;
+  box-shadow: 2px 2px 8px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+}
+body > button:hover {
+  transform: translate(-50%, -50%) scale(1.03);
+}
+#popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 600px;
+  max-width: 650px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease-in-out;
+}
+#popup.show-popup {
+  opacity: 1;
+  visibility: visible;
+}
+#popup-image-box {
+  flex: 1;
+  opacity: 1;
+  visibility: visible;
+  overflow: hidden;
+  transition: all 0.5s ease-in-out;
+}
+#popup-image-box img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+#popup-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+.popup-content-row {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}
+.popup-content-row button {
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  background-color: transparent;
+  border: none;
+}
+.popup-content-row img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+.popup-content-row button:hover {
+  opacity: 0.6;
+}
+#popup-form-box {
+  flex: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+#popup-form-box h1 {
+  font-family: serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0px;
+  line-height: 40px;
+  text-transform: uppercase;
+}
+
+#popup-form-box h1,
+#popup-form-box h3 {
+  text-align: center;
+}
+
+#popup-form-box h3 {
+  font-weight: 400;
+  font-size: 14px;
+  color: rgb(53, 53, 53);
+  padding: 0 12px 20px 0px;
+  position: relative;
+}
+
+#popup-form-box h3::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 1px;
+  background-color: #333;
+}
+#popup-form-box form {
+  display: flex;
+  flex-direction: column;
+}
+#popup-form-box form input {
+  padding: 12px;
+  border: 1px solid black;
+  border-radius: 20px;
+  font-size: 14px;
+  transition:
+    border-color 0.15s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+}
+#popup-form-box form input:focus {
+  outline: none;
+  border-color: rgb(233, 135, 141);
+  box-shadow: 0px 0px 5px rgba(233, 135, 141, 0.5);
+}
+#popup-form-box form input:hover {
+  border-color: rgb(233, 135, 141);
+}
+#popup-form-box .error-message {
+  color: red;
+  font-size: 12px;
+  padding-left: 12px;
+  margin: 1px 0 10px 0;
+  user-select: none;
+  -webkit-user-select: none;
+  visibility: hidden;
+}
+#popup-form-box .error-message.show-error {
+  visibility: visible;
+}
+#checkbox-box {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  padding-left: 12px;
+  align-items: center;
+  font-size: 12px;
+}
+#checkbox-box label {
+  user-select: none;
+  -webkit-user-select: none;
+}
+#checkbox-box #terms-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+#checkbox-box #terms-checkbox:checked {
+  accent-color: rgb(233, 135, 141);
+}
+#popup-form-box form button {
+  background-color: rgb(233, 135, 141);
+  color: white;
+  font-size: 16px;
+  text-transform: uppercase;
+  padding: 12px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease-in-out,
+    background-color 0.2s ease-in-out;
+}
+#popup-form-box form button:hover {
+  transform: scale(1.03);
+  background-color: rgb(216, 111, 118);
+}
+
+@media (max-width: 768px) {
+  #popup {
+    height: auto;
+    max-width: 400px;
+    width: 90%;
+  }
+  #popup-image-box {
+    flex: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+  #popup-content {
+    padding: 30px 20px 40px 20px;
+  }
+}
